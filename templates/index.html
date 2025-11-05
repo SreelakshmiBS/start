@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Area & Perimeter Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f2ff;
+            text-align: center;
+            padding: 40px;
+        }
+        form {
+            background: white;
+            display: inline-block;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+        }
+        select, input, button {
+            margin: 8px;
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #888;
+        }
+        button {
+            background-color: violet;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: darkviolet;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #333;
+        }
+    </style>
+    <script>
+        function showFields() {
+            const calcType = document.getElementById("calc_type").value;
+            const shape = document.getElementById("shape").value;
+
+            // Hide all fields first
+            document.querySelectorAll(".input-group").forEach(e => e.style.display = "none");
+
+            if (calcType === "area") {
+                if (shape === "circle") document.querySelectorAll(".circle-area").forEach(e => e.style.display = "block");
+                if (shape === "rectangle") document.querySelectorAll(".rect-area").forEach(e => e.style.display = "block");
+                if (shape === "triangle") document.querySelectorAll(".triangle-area").forEach(e => e.style.display = "block");
+            } else if (calcType === "perimeter") {
+                if (shape === "circle") document.querySelectorAll(".circle-perimeter").forEach(e => e.style.display = "block");
+                if (shape === "rectangle") document.querySelectorAll(".rect-perimeter").forEach(e => e.style.display = "block");
+                if (shape === "triangle") document.querySelectorAll(".triangle-perimeter").forEach(e => e.style.display = "block");
+            }
+        }
+    </script>
+</head>
+<body>
+    <h1>Area & Perimeter Calculator</h1>
+    <form action="/calculate" method="POST">
+        <label>Choose Calculation:</label>
+        <select name="calc_type" id="calc_type" onchange="showFields()">
+            <option value="">--Select--</option>
+            <option value="area">Area</option>
+            <option value="perimeter">Perimeter</option>
+        </select><br>
+
+        <label>Select Shape:</label>
+        <select name="shape" id="shape" onchange="showFields()">
+            <option value="">--Select--</option>
+            <option value="circle">Circle</option>
+            <option value="rectangle">Rectangle</option>
+            <option value="triangle">Triangle</option>
+        </select><br>
+
+        <!-- Circle (Area) -->
+        <div class="input-group circle-area" style="display:none;">
+            <input type="number" name="radius" placeholder="Radius" step="any">
+        </div>
+
+        <!-- Rectangle (Area) -->
+        <div class="input-group rect-area" style="display:none;">
+            <input type="number" name="length" placeholder="Length" step="any">
+            <input type="number" name="width" placeholder="Width" step="any">
+        </div>
+
+        <!-- Triangle (Area) -->
+        <div class="input-group triangle-area" style="display:none;">
+            <input type="number" name="base" placeholder="Base" step="any">
+            <input type="number" name="height" placeholder="Height" step="any">
+        </div>
+
+        <!-- Circle (Perimeter) -->
+        <div class="input-group circle-perimeter" style="display:none;">
+            <input type="number" name="radius" placeholder="Radius" step="any">
+        </div>
+
+        <!-- Rectangle (Perimeter) -->
+        <div class="input-group rect-perimeter" style="display:none;">
+            <input type="number" name="length" placeholder="Length" step="any">
+            <input type="number" name="width" placeholder="Width" step="any">
+        </div>
+
+        <!-- Triangle (Perimeter) -->
+        <div class="input-group triangle-perimeter" style="display:none;">
+            <input type="number" name="a" placeholder="Side A" step="any">
+            <input type="number" name="b" placeholder="Side B" step="any">
+            <input type="number" name="c" placeholder="Side C" step="any">
+        </div>
+
+        <button type="submit">Calculate</button>
+    </form>
+
+    {% if result %}
+    <div class="result">
+        <p><strong>{{ result }}</strong></p>
+    </div>
+    {% endif %}
+</body>
+</html>
